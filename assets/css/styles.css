@@ -5,11 +5,11 @@
 
 /* Brand logo */
 .brand-logo {
+  width: 42px;
   height: 42px;
-  width: auto;
+  object-fit: contain;
   display: block;
-}
-
+  flex-shrink: 0;}
 /* White logo in dark mode */
 :root[data-theme="dark"] .brand-logo {
   content: url("/assets/mt-logo-white.png");
