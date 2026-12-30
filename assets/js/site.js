@@ -162,4 +162,25 @@
     });
   }
 
-})();
+})();// EXPANDABLE EXPLANATIONS
+document.querySelectorAll('.expand').forEach(button => {
+    button.addEventListener('click', () => {
+        const extra = button.nextElementSibling;
+        if (!extra) return;
+
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+        button.setAttribute('aria-expanded', String(!isExpanded));
+        extra.hidden = isExpanded;
+
+        const label = button.childNodes[0];
+        if (label && label.nodeType === Node.TEXT_NODE) {
+            label.textContent = isExpanded
+                ? 'Explore the explanation '
+                : 'Close explanation ';
+        }
+
+        const symbol = button.querySelector('b');
+        if (symbol) symbol.textContent = isExpanded ? '+' : '−';
+    });
+});
