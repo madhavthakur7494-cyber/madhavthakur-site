@@ -163,7 +163,7 @@
   }
 
 
-  // MT MONOGRAM — water-surface pulse and fast escaping photons
+  // MT MONOGRAM — subtle same-palette ripples and 3-4 high-speed photons
   const mtCore = document.querySelector('.orbit-core');
   const orbitScene = mtCore?.closest('.orbit-scene');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -189,48 +189,42 @@
         return;
       }
 
-      // Stage A — soft layered water-surface ripples from the shared (50%, 50%) centre
-      [0, 110, 220].forEach((delay, index) => {
+      // Stage A — soft, subtle, same-palette surface ripples from exact centre
+      [0, 170, 340].forEach((delay, index) => {
         const wave = document.createElement('i');
         wave.className = 'mt-wave';
         wave.setAttribute('aria-hidden', 'true');
-        wave.style.setProperty('--wave-size', `${220 + index * 40}px`);
+        wave.style.setProperty('--wave-size', `${240 + index * 36}px`);
         wave.style.setProperty('--wave-delay', `${delay}ms`);
+        wave.style.setProperty('--wave-dur', `${1250 + index * 120}ms`);
         orbitScene.appendChild(wave);
-        mtTimers.push(window.setTimeout(() => wave.remove(), 1250 + delay));
+        mtTimers.push(window.setTimeout(() => wave.remove(), 1450 + delay));
       });
 
-      // Stage B — 46 golden photons released just after the ripple begins
-      const count = 46;
+      // Stage B — only 3 to 4 high-speed photon streaks with a tiny sparkle head
+      const count = 3 + Math.floor(Math.random() * 2); // 3 or 4 photons
+      const baseAngle = Math.random() * 360;
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.2;
-        const distance = 155 + Math.random() * 130;
-        const direction = i % 2 ? 1 : -1;
-        const tangent = 24 + Math.random() * 48;
-        const px = Math.cos(angle) * distance;
-        const py = Math.sin(angle) * distance;
-        const tx = -Math.sin(angle) * tangent * direction;
-        const ty = Math.cos(angle) * tangent * direction;
-        const size = 2.5 + Math.random() * 3;
-        const duration = 500 + Math.random() * 300;
-        const delay = 55 + Math.random() * 90;
+        const angle = baseAngle + (360 / count) * i + (Math.random() - 0.5) * 32;
+        const dist = 195 + Math.random() * 65;
+        const len = 28 + Math.random() * 22;
+        const dur = 380 + Math.random() * 140;
+        const delay = 40 + i * 35 + Math.random() * 30;
 
         const photon = document.createElement('i');
         photon.className = 'mt-photon';
         photon.setAttribute('aria-hidden', 'true');
-        photon.style.setProperty('--px', `${px}px`);
-        photon.style.setProperty('--py', `${py}px`);
-        photon.style.setProperty('--tx', `${tx}px`);
-        photon.style.setProperty('--ty', `${ty}px`);
-        photon.style.setProperty('--size', `${size.toFixed(1)}px`);
-        photon.style.setProperty('--dur', `${Math.round(duration)}ms`);
+        photon.style.setProperty('--angle', `${angle.toFixed(1)}deg`);
+        photon.style.setProperty('--dist', `${Math.round(dist)}px`);
+        photon.style.setProperty('--len', `${Math.round(len)}px`);
+        photon.style.setProperty('--dur', `${Math.round(dur)}ms`);
         photon.style.setProperty('--delay', `${Math.round(delay)}ms`);
         orbitScene.appendChild(photon);
-        mtTimers.push(window.setTimeout(() => photon.remove(), duration + delay + 80));
+        mtTimers.push(window.setTimeout(() => photon.remove(), dur + delay + 60));
       }
 
       // Stage C — clean return
-      mtTimers.push(window.setTimeout(() => mtCore.classList.remove('is-bursting'), 950));
+      mtTimers.push(window.setTimeout(() => mtCore.classList.remove('is-bursting'), 900));
     });
   }
 
