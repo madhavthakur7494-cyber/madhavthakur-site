@@ -2058,3 +2058,17 @@ img {
 .mt-photon{position:absolute;z-index:4;width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px 2px color-mix(in srgb,var(--accent) 50%,transparent);pointer-events:none;animation:mtPhotonFly .85s cubic-bezier(.15,.65,.25,1) forwards}
 @keyframes mtPhotonFly{0%{opacity:0;transform:translate(0,0) scale(.45)}15%{opacity:1}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.15)}}
 @media(prefers-reduced-motion:reduce){.work-illustration .ill-chart{animation:none;stroke-dashoffset:0}.orbit-core.is-bursting .mt-burst,.orbit-core.is-bursting .mt-burst::before,.orbit-core.is-bursting .mt-burst::after,.mt-photon{animation:none!important;display:none}}
+
+
+/* Clickable MT: soft water ripples and a short photon-orbit release. */
+.orbit-scene{isolation:isolate;overflow:visible}
+.orbit-core{touch-action:manipulation}
+.orbit-core.is-bursting{animation:mtCorePulse .55s ease-out}
+@keyframes mtCorePulse{0%{transform:scale(1)}35%{transform:scale(.94)}70%{transform:scale(1.07)}100%{transform:scale(1)}}
+.mt-wave{position:absolute;z-index:2;width:var(--wave-size,116px);height:var(--wave-size,116px);margin:calc(var(--wave-size,116px)/-2) 0 0 calc(var(--wave-size,116px)/-2);border:1px solid rgba(209,173,112,.72);border-radius:50%;pointer-events:none;animation:mtWaterWave 1.45s cubic-bezier(.12,.62,.2,1) var(--wave-delay,0ms) both}
+.mt-wave:nth-of-type(2){--wave-size:116px}.mt-wave:nth-of-type(3){--wave-size:116px}.mt-wave:nth-of-type(4){--wave-size:116px}
+@keyframes mtWaterWave{0%{opacity:.8;transform:scale(.88,.88)}45%{opacity:.42}100%{opacity:0;transform:scale(3.25,2.05)}}
+.mt-photon{position:absolute;z-index:5;width:4px;height:4px;margin:-2px;border-radius:50%;background:#e4c17c;box-shadow:0 0 8px 2px rgba(209,173,112,.55);pointer-events:none;animation:mtPhotonOrbit 1.65s cubic-bezier(.15,.62,.22,1) var(--delay,0ms) both}
+.mt-photon:nth-child(3n){width:3px;height:3px}.mt-photon:nth-child(5n){width:5px;height:5px}
+@keyframes mtPhotonOrbit{0%{opacity:0;transform:translate(0,0) scale(.35) rotate(0)}12%{opacity:1}55%{opacity:.95;transform:translate(calc(var(--px)*.72),calc(var(--py)*.72)) scale(1) rotate(var(--spin))}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.15) rotate(calc(var(--spin)*1.8))}}
+@media(prefers-reduced-motion:reduce){.orbit-core.is-bursting,.mt-wave,.mt-photon{animation:none!important}.mt-wave,.mt-photon{display:none!important}}
