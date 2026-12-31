@@ -294,6 +294,10 @@ button, input, select {
 
 .orbit {
   position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -155px;
+  margin-top: -155px;
   border: 1px solid rgba(177, 138, 74, 0.48);
   border-radius: 50%;
   width: 310px;
@@ -305,6 +309,8 @@ button, input, select {
 .orbit.o2 {
   width: 395px;
   height: 395px;
+  margin-left: -197.5px;
+  margin-top: -197.5px;
   transform: rotate(55deg) scaleY(0.48);
   border-color: rgba(177, 138, 74, 0.3);
   animation: orbitTiltTwo 34s linear infinite reverse;
@@ -313,12 +319,22 @@ button, input, select {
 .orbit.o3 {
   width: 470px;
   height: 470px;
+  margin-left: -235px;
+  margin-top: -235px;
   transform: rotate(-65deg) scaleY(0.4);
   border-color: var(--line);
   animation: orbitTiltThree 46s linear infinite;
 }
 
 .orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
   width: 116px;
   height: 116px;
   border: 1px solid var(--accent);
@@ -2048,54 +2064,22 @@ img {
 @keyframes drawWorkLine{to{stroke-dashoffset:0}}
 .mind-work{display:flex;flex-direction:column}.mind-work .mind-flow{margin-top:auto;padding-top:3px}
 
-/* MT interaction: layered water-surface ripples and fast photon release */
+/* MT interaction: water-surface ripples and fast photon release */
 .mt-wave{
-  position:absolute;z-index:4;left:50%;top:50%;
-  width:var(--wave-size,190px);height:var(--wave-size,190px);
-  margin:0;border-radius:50%;pointer-events:none;opacity:0;
-  transform:translate(-50%,-50%) scale(.24);
-  /* Broad, soft light/dark bands create a water-surface impression, not outline rings. */
+  position:absolute; z-index:4; left:50%; top:50%;
+  width:var(--wave-size,220px); height:var(--wave-size,220px);
+  margin:0; border-radius:50%; pointer-events:none; opacity:0;
+  transform:translate(-50%,-50%) scale(.18);
   background:
-    radial-gradient(ellipse at 48% 44%, transparent 0 39%, rgba(205,224,230,.10) 43%, rgba(220,232,232,.34) 46%, rgba(104,145,161,.18) 50%, rgba(225,235,230,.28) 54%, transparent 61%),
-    radial-gradient(ellipse at 54% 57%, transparent 0 57%, rgba(216,229,226,.17) 61%, rgba(111,151,164,.13) 65%, transparent 72%);
-  filter:blur(2.2px);
-  mix-blend-mode:screen;
-  animation:mtWaterSurface 1.18s cubic-bezier(.12,.62,.18,1) var(--wave-delay,0ms) both;
+    radial-gradient(ellipse at 50% 50%, transparent 0 34%, rgba(220,239,244,.05) 38%, rgba(198,225,231,.42) 42%, rgba(100,153,171,.30) 45%, rgba(226,242,242,.56) 48%, rgba(91,139,157,.25) 51%, transparent 58%),
+    radial-gradient(ellipse at 48% 46%, transparent 0 57%, rgba(217,237,241,.24) 60%, rgba(91,145,164,.22) 63%, rgba(224,240,241,.35) 66%, transparent 72%);
+  filter:blur(1.8px); mix-blend-mode:screen;
+  animation:mtWaterSurface .95s cubic-bezier(.12,.62,.18,1) var(--wave-delay,0ms) both;
 }
-.mt-wave::before{
-  content:"";position:absolute;inset:10%;border-radius:50%;
-  background:
-    radial-gradient(ellipse at 50% 50%, transparent 0 45%, rgba(232,239,231,.18) 49%, rgba(126,164,173,.13) 54%, transparent 63%),
-    radial-gradient(ellipse at 43% 40%, rgba(238,241,226,.12), transparent 55%);
-  filter:blur(4px);
-}
-.mt-wave::after{
-  content:"";position:absolute;inset:23%;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(226,237,229,.12),transparent 68%);
-  filter:blur(8px);
-}
-@keyframes mtWaterSurface{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.24) scaleY(.82)}
-  9%{opacity:.9}
-  42%{opacity:.58}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(2.35) scaleY(.88)}
-}
-.mt-photon{
-  position:absolute;z-index:7;width:4px;height:4px;margin:-2px;border-radius:50%;
-  background:#f5d99a;box-shadow:0 0 7px 2px rgba(240,205,132,.72),0 0 18px rgba(224,190,117,.38);
-  pointer-events:none;animation:mtPhotonEscape .78s cubic-bezier(.08,.78,.16,1) var(--delay,0ms) both;
-}
-.mt-photon:nth-child(3n){width:3px;height:3px}
-.mt-photon:nth-child(5n){width:5px;height:5px}
-@keyframes mtPhotonEscape{
-  0%{opacity:0;transform:translate(0,0) scale(.15)}
-  8%{opacity:1}
-  48%{opacity:1;transform:translate(calc(var(--px)*.78),calc(var(--py)*.78)) scale(1.12)}
-  100%{opacity:0;transform:translate(calc(var(--px) + var(--tx)),calc(var(--py) + var(--ty))) scale(.12)}
-}
-@media(prefers-reduced-motion:reduce){
-  .orbit-core.is-bursting,.mt-wave,.mt-photon{animation:none!important}
-  .mt-wave,.mt-photon{display:none!important}
-}
-  .mt-wave,.mt-photon{display:none!important}
-}
+.mt-wave::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(ellipse at 48% 45%,transparent 0 48%,rgba(228,242,243,.30) 52%,rgba(106,158,174,.22) 56%,transparent 64%);filter:blur(3px)}
+.mt-wave::after{content:"";position:absolute;inset:19%;border-radius:50%;background:radial-gradient(ellipse at 52% 52%,rgba(221,239,241,.16),transparent 68%);filter:blur(7px)}
+@keyframes mtWaterSurface{0%{opacity:0;transform:translate(-50%,-50%) scale(.18,.22)}12%{opacity:.95}55%{opacity:.58}100%{opacity:0;transform:translate(-50%,-50%) scale(2.15,1.88)}}
+.mt-photon{position:absolute;z-index:7;width:4px;height:4px;margin:-2px;border-radius:50%;background:#f5d99a;box-shadow:0 0 7px 2px rgba(240,205,132,.78),0 0 18px rgba(224,190,117,.42);pointer-events:none;animation:mtPhotonEscape .55s cubic-bezier(.08,.78,.16,1) var(--delay,0ms) both}
+.mt-photon:nth-child(3n){width:3px;height:3px}.mt-photon:nth-child(5n){width:5px;height:5px}
+@keyframes mtPhotonEscape{0%{opacity:0;transform:translate(0,0) scale(.15)}8%{opacity:1}48%{opacity:1;transform:translate(calc(var(--px)*.78),calc(var(--py)*.78)) scale(1.18)}100%{opacity:0;transform:translate(calc(var(--px) + var(--tx)),calc(var(--py) + var(--ty))) scale(.08)}}
+@media(prefers-reduced-motion:reduce){.orbit,.orbit-scene::before{animation:none!important}.mt-wave{animation:none!important;opacity:.35;transform:translate(-50%,-50%) scale(1.2)}.mt-photon{animation:none!important;opacity:0}}
