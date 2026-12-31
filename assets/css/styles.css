@@ -403,3 +403,30 @@
 .lab-footnote{display:flex;justify-content:space-between;gap:1rem;margin-top:1.6rem;color:var(--muted);font-size:.58rem}.lab-footnote span:last-child{color:var(--accent)}
 @media(max-width:650px){.lab-heading{grid-template-columns:1fr;gap:.8rem}.reasoning-track{grid-template-columns:repeat(2,minmax(0,1fr))}.reason-step:nth-child(2){border-right:0}.reason-step:nth-child(-n+2){border-bottom:1px solid var(--border)}.lab-footnote{flex-direction:column;gap:.35rem}}
 @media(prefers-reduced-motion:reduce){.reason-step{transition:none}}
+
+/* Final editorial spacing refinement — Philosophy & Business */
+/* Keep these rules scoped so the existing Money, HOTS and World layouts remain untouched. */
+.philosophy-explorations{align-items:stretch;gap:18px}
+.philosophy-explorations>.feature{min-height:0;height:100%;display:flex;flex-direction:column;padding:26px 28px 25px}
+.philosophy-explorations>.feature h3{line-height:1.2;margin:22px 0 12px;max-width:24ch}
+.philosophy-explorations>.feature>p{margin:0 0 18px}
+.philosophy-explorations>.feature>.expand{align-self:flex-start;margin-top:auto}
+.business-section>.feature-grid>.feature{min-height:0;height:100%;display:flex;flex-direction:column;padding:26px 28px 25px}
+.business-section>.feature-grid>.feature h3{line-height:1.2;margin:22px 0 12px;max-width:24ch}
+.business-section>.feature-grid>.feature>p{margin:0 0 18px}
+.business-section>.feature-grid>.feature>.expand{align-self:flex-start;margin-top:auto}
+.perspective-lab{overflow:hidden}
+.reasoning-track{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;align-items:stretch}
+.reasoning-track>.reason-step{appearance:none!important;-webkit-appearance:none!important;min-width:0!important;min-height:112px;padding:18px 16px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:0!important;text-align:left!important;white-space:normal!important;border:0!important;border-right:1px solid var(--border)!important;border-radius:0!important;background:transparent!important;color:var(--text)!important;font:inherit!important;box-shadow:none!important}
+.reasoning-track>.reason-step:last-child{border-right:0!important}
+.reasoning-track>.reason-step>span{display:block!important;margin:0 0 12px!important;font:500 10px/1.3 'DM Mono',monospace!important;letter-spacing:.12em!important;color:var(--accent)!important}
+.reasoning-track>.reason-step>b{display:block!important;margin:0!important;font:600 15px/1.35 'DM Sans',sans-serif!important;color:var(--text)!important}
+.reasoning-track>.reason-step>small{display:block!important;margin:6px 0 0!important;font:400 12px/1.45 'DM Sans',sans-serif!important;color:var(--muted)!important}
+.reasoning-track>.reason-step:hover,.reasoning-track>.reason-step.is-active{background:color-mix(in srgb,var(--accent) 9%,transparent)!important}
+.reasoning-track>.reason-step.is-active>b{color:var(--accent)!important}
+.lab-footnote{align-items:flex-start;flex-wrap:wrap;line-height:1.6}
+.lab-footnote span{display:block;max-width:100%}
+.lab-footnote span:last-child{margin-left:auto;text-align:right}
+@media(max-width:760px){.reasoning-track{grid-template-columns:repeat(2,minmax(0,1fr))}.reasoning-track>.reason-step:nth-child(2){border-right:0!important}.reasoning-track>.reason-step:nth-child(-n+2){border-bottom:1px solid var(--border)!important}.lab-footnote span:last-child{margin-left:0;text-align:left}}
+@media(max-width:520px){.philosophy-explorations>.feature,.business-section>.feature-grid>.feature{padding:22px 20px}.reasoning-track>.reason-step{min-height:100px;padding:14px 12px!important}.reasoning-track>.reason-step>b{font-size:13px!important}.reasoning-track>.reason-step>small{font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){.reasoning-track>.reason-step{transition:none!important}}
