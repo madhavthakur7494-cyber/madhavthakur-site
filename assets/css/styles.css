@@ -2078,7 +2078,19 @@ img {
 @keyframes drawWorkLine{to{stroke-dashoffset:0}}
 .mind-work{display:flex;flex-direction:column}.mind-work .mind-flow{margin-top:auto;padding-top:3px}
 
-/* MT interaction: subtle same-palette water ripples and high-speed photons */
+/* MT interaction: subtle same-palette water ripples, MT pulse, and small random photons */
+.orbit-core.is-bursting {
+  animation: mtCorePulse 0.65s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+@keyframes mtCorePulse {
+  0%   { transform: translate(-50%, -50%) scale(1); }
+  25%  { transform: translate(-50%, -50%) scale(1.09); }
+  55%  { transform: translate(-50%, -50%) scale(0.96); }
+  80%  { transform: translate(-50%, -50%) scale(1.02); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
 .mt-wave {
   position: absolute;
   z-index: 1;
@@ -2128,56 +2140,39 @@ img {
   z-index: 6;
   left: 50%;
   top: 50%;
-  width: var(--len, 34px);
-  height: 2px;
-  border-radius: 999px;
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  margin: 0;
+  border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  transform-origin: 100% 50%;
-  background: linear-gradient(90deg,
-    rgba(209, 173, 112, 0) 0%,
-    rgba(209, 173, 112, .35) 55%,
-    rgba(255, 246, 214, .95) 94%,
-    #ffffff 100%);
-  box-shadow: 0 0 8px rgba(209, 173, 112, .55);
-  animation: mtPhotonEscape var(--dur, 460ms) cubic-bezier(.12, .82, .22, 1) var(--delay, 0ms) both;
-}
-
-.mt-photon::after {
-  content: "";
-  position: absolute;
-  right: -2px;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  transform: translateY(-50%);
-  background: #fff9e6;
-  box-shadow:
-    0 0 6px 1px rgba(255, 240, 196, .9),
-    0 0 14px 2px rgba(209, 173, 112, .65);
+  background: #e6c98e;
+  box-shadow: 0 0 5px 1px rgba(209, 173, 112, .45);
+  animation: mtPhotonEscape var(--dur, 520ms) cubic-bezier(.14, .78, .22, 1) var(--delay, 0ms) both;
 }
 
 @keyframes mtPhotonEscape {
   0% {
     opacity: 0;
-    transform: translate(-100%, -50%) rotate(var(--angle, 0deg)) translateX(26px) scaleX(.35);
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(0.4);
   }
-  12% {
-    opacity: 1;
+  15% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.2), calc(var(--dy) * 0.2)) scale(1);
   }
-  70% {
-    opacity: .85;
+  75% {
+    opacity: 0.65;
   }
   100% {
     opacity: 0;
-    transform: translate(-100%, -50%) rotate(var(--angle, 0deg)) translateX(var(--dist, 220px)) scaleX(.6);
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.25);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit,
-  .orbit-scene::before {
+  .orbit-scene::before,
+  .orbit-core.is-bursting {
     animation: none !important;
   }
   .mt-wave,
