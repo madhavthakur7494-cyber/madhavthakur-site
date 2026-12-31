@@ -180,7 +180,27 @@
 </div>
 <div class="systems-map reveal"><div class="systems-map-head"><span class="micro-label">UNEXPECTED CONNECTIONS</span><span class="systems-map-note">A few ways seemingly separate subjects meet</span></div><div class="feature-grid"><article class="feature"><div class="meta"><span>ENERGY</span><span>BIOLOGY · ENGINEERING</span></div><h3>A leaf, a solar panel and the human body</h3><p>Three systems that capture, convert or use energy — through very different mechanisms.</p><button class="expand" aria-expanded="false">Follow the connection <b>＋</b></button><div class="extra research-detail" hidden><p>Leaves use photosynthesis to convert light energy into chemical energy. Photovoltaic cells convert photons into electrical energy through semiconductor physics. The human body extracts chemical energy from nutrients and uses cellular processes, including ATP, to power work. The shared theme is energy conversion; the mechanisms and efficiencies are not the same.</p></div></article><article class="feature"><div class="meta"><span>GEOGRAPHY</span><span>ECONOMICS · HISTORY</span></div><h3>How geography shapes economic opportunity</h3><p>Coasts, rivers, terrain and distance can influence trade routes, infrastructure costs and access to markets.</p><button class="expand" aria-expanded="false">Follow the connection <b>＋</b></button><div class="extra research-detail" hidden><p>Geography can affect transport costs, agricultural possibilities, access to ports and exposure to hazards. But it does not determine a society's future by itself. Institutions, technology, policy, education, investment and historical choices also shape development.</p></div></article><article class="feature"><div class="meta"><span>TRADE ROUTES</span><span>HISTORY · CITIES</span></div><h3>Why old trade routes still matter</h3><p>Trade can create durable links between settlements, markets, languages and institutions.</p><button class="expand" aria-expanded="false">Follow the connection <b>＋</b></button><div class="extra research-detail" hidden><p>Trade routes move more than goods. They can carry techniques, beliefs, languages, diseases and financial practices. Ports, crossroads and market towns may accumulate infrastructure and networks that influence later urban growth, even as transport technology and political boundaries change.</p></div></article><article class="feature"><div class="meta"><span>ORBIT</span><span>PHYSICS · NAVIGATION</span></div><h3>How satellites connect physics to daily life</h3><p>Navigation and communication depend on orbital mechanics, precise timing and radio signals.</p><button class="expand" aria-expanded="false">Follow the connection <b>＋</b></button><div class="extra research-detail" hidden><p>Satellite navigation estimates position using timed radio signals from multiple satellites. Because the signals travel at the speed of light, timing errors translate into position errors. Satellite clocks and receivers account for relativistic effects as well as orbital and atmospheric factors. The same physics supports a service that can feel almost invisible in everyday use.</p></div></article></div></div></section>
 
-<section class="connect shell" id="connect"><div class="connect-orbit"><div></div><span>OPEN<br>POSSIBILITIES</span></div><div class="connect-copy"><div class="section-top reveal"><span class="index">06 / OPEN POSSIBILITIES</span><span>Good ideas often begin as conversations.</span></div><p class="eyebrow reveal">BUILD · EXPLORE · COLLABORATE</p><h2 class="reveal">Something on<br>your <em>mind?</em></h2><p class="lead reveal">Maybe you're thinking about a business that doesn't exist yet. Maybe you're building a product, developing a brand, exploring a market or looking for someone to think through an opportunity with you. It doesn't need to be a polished pitch. Sometimes the most interesting collaborations begin with a half-formed idea.</p><div class="tags reveal"><span>NEW VENTURES</span><span>PRODUCTS &amp; TECHNOLOGY</span><span>BRAND &amp; MARKETING</span><span>STRATEGIC PARTNERSHIPS</span><span>CREATIVE IDEAS</span></div><a class="contact-button reveal" href="mailto:me@madhavthakur.com">Start a conversation <b>↗</b></a><p class="contact-note">Or write directly: <a href="mailto:me@madhavthakur.com">me@madhavthakur.com</a></p></div></section>
+<section class="connect shell" id="connect">
+  <div class="connect-orbit" aria-hidden="true"><div></div><span>OPEN<br>POSSIBILITIES</span></div>
+  <div class="connect-copy">
+    <div class="section-top reveal"><span class="index">06 / OPEN POSSIBILITIES</span><span>Good ideas often begin as conversations.</span></div>
+    <p class="eyebrow reveal">BUILD · EXPLORE · COLLABORATE</p>
+    <h2 class="reveal">Something on<br>your <em>mind?</em></h2>
+    <p class="lead reveal">Maybe you're thinking about a business that doesn't exist yet. Maybe you're building a product, developing a brand, exploring a market or looking for someone to think through an opportunity with you. It doesn't need to be a polished pitch. Sometimes the most interesting collaborations begin with a half-formed idea.</p>
+    <div class="tags reveal"><span>NEW VENTURES</span><span>PRODUCTS &amp; TECHNOLOGY</span><span>BRAND &amp; MARKETING</span><span>STRATEGIC PARTNERSHIPS</span><span>CREATIVE IDEAS</span></div>
+    <div class="connect-form-wrap reveal">
+      <div class="form-heading"><span>START A CONVERSATION</span><span>NO FORMAL PITCH REQUIRED</span></div>
+      <form class="connect-form" id="connect-form">
+        <div class="form-row"><label>Your name<input name="name" type="text" autocomplete="name" placeholder="How should I address you?" required></label><label>Your email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label></div>
+        <label>What is this about?<select name="topic" required><option value="" selected disabled>Choose a starting point</option><option>New venture or business idea</option><option>Product or technology</option><option>Brand, marketing or distribution</option><option>Strategic partnership</option><option>Research or creative collaboration</option><option>Something else</option></select></label>
+        <label>Your message<textarea name="message" rows="5" placeholder="Tell me what you're thinking about…" required></textarea></label>
+        <div class="form-actions"><button class="contact-button" type="submit">Prepare message <b>↗</b></button><span class="form-note">Your email app will open with the message ready to send.</span></div>
+        <p class="form-status" id="connect-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="contact-note">Prefer email? <a href="mailto:me@madhavthakur.com">me@madhavthakur.com</a></p>
+  </div>
+</section>
 
 <section class="closing shell reveal"><span>✳</span><p class="eyebrow">A CONTINUING EXPLORATION</p><h2>Stay curious.<br><em>Follow the question.</em></h2><p>The world is full of things worth understanding.<br>There is always another connection to discover.</p></section>
 </main>
@@ -240,4 +260,23 @@
 })();
 </script>
 
+
+<script>
+(() => {
+  const form = document.getElementById('connect-form');
+  const status = document.getElementById('connect-status');
+  if (!form || form.dataset.ready) return;
+  form.dataset.ready = 'true';
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const subject = `[Website enquiry] ${data.get('topic')}`;
+    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nTopic: ${data.get('topic')}\n\nMessage:\n${data.get('message')}`;
+    const href = `mailto:me@madhavthakur.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'Opening your email app. Review the message there and press Send to deliver it.';
+    window.location.href = href;
+  });
+})();
+</script>
 </body></html>
