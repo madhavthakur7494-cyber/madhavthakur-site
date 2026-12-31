@@ -2078,91 +2078,101 @@ img {
 @keyframes drawWorkLine{to{stroke-dashoffset:0}}
 .mind-work{display:flex;flex-direction:column}.mind-work .mind-flow{margin-top:auto;padding-top:3px}
 
-/* MT interaction: water-surface ripples and fast photon release */
+/* MT interaction: subtle same-palette water ripples and high-speed photons */
 .mt-wave {
   position: absolute;
-  z-index: 4;
+  z-index: 1;
   left: 50%;
   top: 50%;
-  width: var(--wave-size, 220px);
-  height: var(--wave-size, 220px);
+  width: var(--wave-size, 260px);
+  height: var(--wave-size, 260px);
   margin: 0;
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(.18);
-  background:
-    radial-gradient(ellipse at 50% 50%,
-      transparent 0 32%,
-      rgba(220, 239, 244, .06) 37%,
-      rgba(198, 225, 231, .40) 41%,
-      rgba(100, 153, 171, .28) 45%,
-      rgba(226, 242, 242, .52) 48%,
-      rgba(209, 173, 112, .24) 51%,
-      transparent 59%),
-    radial-gradient(ellipse at 48% 46%,
-      transparent 0 56%,
-      rgba(217, 237, 241, .22) 60%,
-      rgba(91, 145, 164, .20) 64%,
-      rgba(224, 240, 241, .32) 67%,
-      transparent 74%);
-  filter: blur(2px);
-  mix-blend-mode: screen;
-  animation: mtWaterSurface 1.05s cubic-bezier(.12, .62, .18, 1) var(--wave-delay, 0ms) both;
+  transform: translate(-50%, -50%) scale(.28);
+  background: radial-gradient(circle at 50% 50%,
+    transparent 0 58%,
+    rgba(255, 255, 255, .02) 63%,
+    rgba(16, 24, 39, .26) 68%,
+    rgba(209, 173, 112, .22) 72%,
+    rgba(242, 240, 233, .16) 74%,
+    rgba(16, 24, 39, .18) 78%,
+    transparent 86%);
+  filter: blur(1.2px);
+  animation: mtWaterSurface var(--wave-dur, 1.35s) cubic-bezier(.16, .64, .24, 1) var(--wave-delay, 0ms) both;
 }
 
 .mt-wave::before {
   content: "";
   position: absolute;
-  inset: 8%;
+  inset: 14%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 48% 45%,
-    transparent 0 48%,
-    rgba(228, 242, 243, .28) 52%,
-    rgba(106, 158, 174, .20) 56%,
-    transparent 64%);
-  filter: blur(3px);
-}
-
-.mt-wave::after {
-  content: "";
-  position: absolute;
-  inset: 19%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 52% 52%,
-    rgba(221, 239, 241, .14),
-    rgba(209, 173, 112, .06) 45%,
-    transparent 68%);
-  filter: blur(7px);
+  background: radial-gradient(circle at 50% 50%,
+    transparent 0 68%,
+    rgba(209, 173, 112, .12) 76%,
+    rgba(16, 24, 39, .14) 82%,
+    transparent 90%);
+  filter: blur(1.5px);
 }
 
 @keyframes mtWaterSurface {
-  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(.18, .22); }
-  14%  { opacity: .92; }
-  58%  { opacity: .52; }
-  100% { opacity: 0;   transform: translate(-50%, -50%) scale(2.1, 1.86); }
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(.28); }
+  18%  { opacity: .85; }
+  62%  { opacity: .38; }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.85); }
 }
 
 .mt-photon {
   position: absolute;
-  z-index: 7;
+  z-index: 6;
   left: 50%;
   top: 50%;
-  width: var(--size, 4px);
-  height: var(--size, 4px);
-  border-radius: 50%;
-  background: #f5d99a;
-  box-shadow: 0 0 7px 2px rgba(240, 205, 132, .75), 0 0 18px rgba(224, 190, 117, .4);
+  width: var(--len, 34px);
+  height: 2px;
+  border-radius: 999px;
   pointer-events: none;
-  transform: translate(-50%, -50%);
-  animation: mtPhotonEscape var(--dur, .58s) cubic-bezier(.08, .78, .16, 1) var(--delay, 0ms) both;
+  opacity: 0;
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg,
+    rgba(209, 173, 112, 0) 0%,
+    rgba(209, 173, 112, .35) 55%,
+    rgba(255, 246, 214, .95) 94%,
+    #ffffff 100%);
+  box-shadow: 0 0 8px rgba(209, 173, 112, .55);
+  animation: mtPhotonEscape var(--dur, 460ms) cubic-bezier(.12, .82, .22, 1) var(--delay, 0ms) both;
+}
+
+.mt-photon::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #fff9e6;
+  box-shadow:
+    0 0 6px 1px rgba(255, 240, 196, .9),
+    0 0 14px 2px rgba(209, 173, 112, .65);
 }
 
 @keyframes mtPhotonEscape {
-  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.15); }
-  10%  { opacity: 1; }
-  48%  { opacity: 1; transform: translate(calc(-50% + var(--px) * .78), calc(-50% + var(--py) * .78)) scale(1.18); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--px) + var(--tx)), calc(-50% + var(--py) + var(--ty))) scale(.08); }
+  0% {
+    opacity: 0;
+    transform: translate(-100%, -50%) rotate(var(--angle, 0deg)) translateX(26px) scaleX(.35);
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: .85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-100%, -50%) rotate(var(--angle, 0deg)) translateX(var(--dist, 220px)) scaleX(.6);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
