@@ -174,18 +174,18 @@
     void mtCore.offsetWidth;
     mtCore.classList.add('is-bursting');
 
-    const coreRect = mtCore.getBoundingClientRect();
-    const sceneRect = orbitScene.getBoundingClientRect();
-    const cx = coreRect.left - sceneRect.left + coreRect.width / 2;
-    const cy = coreRect.top - sceneRect.top + coreRect.height / 2;
+    // Anchor every effect to the scene's true centre. The core is centred by
+    // the scene's grid layout; percentage positioning also survives CSS scaling.
+    const cx = '50%';
+    const cy = '50%';
 
     // Three soft circular water ripples expand from the exact centre of MT.
     [0, 190, 380].forEach((delay, index) => {
       const wave = document.createElement('i');
       wave.className = 'mt-wave';
       wave.setAttribute('aria-hidden', 'true');
-      wave.style.left = `${cx}px`;
-      wave.style.top = `${cy}px`;
+      wave.style.left = cx;
+      wave.style.top = cy;
       wave.style.setProperty('--wave-size', `${142 + index * 22}px`);
       wave.style.setProperty('--wave-delay', `${delay}ms`);
       orbitScene.appendChild(wave);
@@ -196,7 +196,7 @@
     const count = 34;
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .12;
-      const distance = 92 + Math.random() * 95;
+      const distance = 118 + Math.random() * 118;
       const direction = i % 2 ? 1 : -1;
       const tangent = 22 + Math.random() * 42;
       const px = Math.cos(angle) * distance;
@@ -206,15 +206,15 @@
       const photon = document.createElement('i');
       photon.className = 'mt-photon';
       photon.setAttribute('aria-hidden', 'true');
-      photon.style.left = `${cx}px`;
-      photon.style.top = `${cy}px`;
+      photon.style.left = cx;
+      photon.style.top = cy;
       photon.style.setProperty('--px', `${px}px`);
       photon.style.setProperty('--py', `${py}px`);
       photon.style.setProperty('--tx', `${tx}px`);
       photon.style.setProperty('--ty', `${ty}px`);
-      photon.style.setProperty('--delay', `${Math.random() * 220}ms`);
+      photon.style.setProperty('--delay', `${Math.random() * 90}ms`);
       orbitScene.appendChild(photon);
-      window.setTimeout(() => photon.remove(), 2200);
+      window.setTimeout(() => photon.remove(), 1450);
     }
 
     window.clearTimeout(mtBurstTimer);
