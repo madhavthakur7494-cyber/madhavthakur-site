@@ -2187,3 +2187,36 @@ img {
   font-weight: 600;
   white-space: nowrap;
 }
+/* Personal portrait — softly blended into the page */
+.mind-portrait {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 280px;
+  object-fit: contain;
+  object-position: center bottom;
+  justify-self: center;
+  align-self: end;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 80% at 50% 48%,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 80% at 50% 48%,
+    #000 55%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 700px) {
+  .mind-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .mind-portrait {
+    max-width: 240px;
+    height: 230px;
+    justify-self: center;
+  }
+}
