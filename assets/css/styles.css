@@ -2029,3 +2029,32 @@ img {
 .mind-build-item:hover{transform:translateY(-5px)}
 .mind-build-item::after{content:"";display:block;width:0;height:1px;margin-top:18px;background:var(--accent,#d1ad70);transition:width .45s}.mind-build-item:hover::after{width:100%}
 @media(prefers-reduced-motion:reduce){.mind-section::before,.mind-heading h2 em,.mind-orbit,.mind-orbit::before,.mind-orbit::after,.mind-orbit i,.mind-flow span,.mind-flow b{animation:none!important}.mind-work,.mind-collab,.mind-social,.mind-build-item{transition:none!important}}
+
+/* THE MIND BEHIND — explanatory editorial illustrations */
+.work-illustration{margin:18px 0 17px;padding:9px 10px;background:color-mix(in srgb,var(--bg) 52%,var(--surface));border:1px solid var(--line);overflow:hidden}
+.work-illustration svg{display:block;width:100%;height:auto;max-height:148px}
+.work-illustration .ill-frame{fill:transparent;stroke:var(--line);stroke-width:1}
+.work-illustration .ill-panel{fill:color-mix(in srgb,var(--surface) 80%,var(--bg));stroke:var(--line);stroke-width:1}
+.work-illustration .ill-panel-2{fill:color-mix(in srgb,var(--accent) 10%,var(--surface));stroke:var(--accent);stroke-width:1}
+.work-illustration .ill-line,.work-illustration .ill-grid,.work-illustration .ill-code{fill:none;stroke:var(--muted);stroke-width:1.25;opacity:.8}
+.work-illustration .ill-grid{opacity:.48}.work-illustration .ill-code{stroke:var(--accent);stroke-dasharray:4 3;opacity:.8}
+.work-illustration .ill-gold-fill{fill:color-mix(in srgb,var(--accent) 18%,var(--surface));stroke:var(--accent);stroke-width:1}
+.work-illustration .ill-arrow{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.work-illustration .ill-chart{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;animation:drawWorkLine 2.4s ease forwards}
+.work-illustration .ill-dot{fill:var(--accent)}.work-illustration .ill-ring{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+.work-illustration .ill-avatar{fill:color-mix(in srgb,var(--accent) 18%,var(--surface));stroke:var(--accent);stroke-width:1.2}
+.work-illustration .ill-bars{fill:color-mix(in srgb,var(--accent) 16%,var(--surface));stroke:var(--accent);stroke-width:1}
+.work-illustration .ill-qr{fill:none;stroke:var(--text);stroke-width:1.2}
+@keyframes drawWorkLine{to{stroke-dashoffset:0}}
+.mind-work{display:flex;flex-direction:column}.mind-work .mind-flow{margin-top:auto;padding-top:3px}
+.orbit-core{cursor:pointer;appearance:none;-webkit-appearance:none;position:relative;z-index:3;display:grid;place-items:center;padding:0;color:inherit;font:inherit;isolation:isolate;transition:transform .22s ease,border-color .22s ease}
+.orbit-core:hover{transform:scale(1.045);border-color:var(--accent)}.orbit-core:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.orbit-core .mt-burst{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;opacity:0}
+.orbit-core.is-bursting .mt-burst{animation:mtBurstField 1.15s ease-out}
+.orbit-core .mt-burst::before,.orbit-core .mt-burst::after{content:"";position:absolute;inset:-2px;border:1px solid var(--accent);border-radius:50%;opacity:0}
+.orbit-core.is-bursting .mt-burst::before{animation:mtRipple .85s ease-out}.orbit-core.is-bursting .mt-burst::after{animation:mtRipple .95s .12s ease-out}
+@keyframes mtBurstField{0%{opacity:1;transform:scale(.35)}45%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes mtRipple{0%{opacity:.85;transform:scale(.5)}100%{opacity:0;transform:scale(2.2)}}
+.mt-photon{position:absolute;z-index:4;width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px 2px color-mix(in srgb,var(--accent) 50%,transparent);pointer-events:none;animation:mtPhotonFly .85s cubic-bezier(.15,.65,.25,1) forwards}
+@keyframes mtPhotonFly{0%{opacity:0;transform:translate(0,0) scale(.45)}15%{opacity:1}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.15)}}
+@media(prefers-reduced-motion:reduce){.work-illustration .ill-chart{animation:none;stroke-dashoffset:0}.orbit-core.is-bursting .mt-burst,.orbit-core.is-bursting .mt-burst::before,.orbit-core.is-bursting .mt-burst::after,.mt-photon{animation:none!important;display:none}}
