@@ -470,3 +470,24 @@
 .form-status:empty{display:none}
 .form-status{margin:0;padding:10px 12px;border-left:2px solid var(--accent);background:var(--bg)}
 @media(max-width:800px){.connect{grid-template-columns:1fr;gap:10px;padding-top:75px;padding-bottom:75px}.connect-orbit{position:relative;top:auto;height:230px;margin:0;transform:scale(.72)}.connect-copy .section-top{margin-bottom:30px}.connect-form-wrap{padding:20px 16px}.form-row{grid-template-columns:1fr}.form-heading{font-size:8px}}
+
+/* Connect form refinement — explicit, resilient layout */
+#connect .connect-form-wrap{width:100%;max-width:100%;box-sizing:border-box;margin-top:38px;padding:clamp(20px,2.4vw,30px);}
+#connect .form-heading{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 22px;width:100%;line-height:1.5;}
+#connect .form-heading span{display:block;white-space:normal;}
+#connect .form-heading span:last-child{justify-self:end;}
+#connect .connect-form{display:grid!important;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;}
+#connect .connect-form .form-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;}
+#connect .connect-form label{display:grid!important;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;width:100%;font:10px/1.5 var(--mono);letter-spacing:.045em;color:var(--text);}
+#connect .connect-form input,#connect .connect-form select,#connect .connect-form textarea{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:48px;margin:0;padding:13px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);letter-spacing:0;}
+#connect .connect-form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px;}
+#connect .connect-form textarea{min-height:145px;resize:vertical;}
+#connect .connect-form input::placeholder,#connect .connect-form textarea::placeholder{color:var(--muted);opacity:.85;}
+#connect .connect-form input:focus,#connect .connect-form select:focus,#connect .connect-form textarea:focus{outline:2px solid rgba(209,173,112,.22);outline-offset:1px;border-color:var(--accent);}
+#connect .form-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:2px;}
+#connect .form-actions .contact-button{min-height:52px;padding:15px 23px;}
+#connect .form-note{display:block;max-width:310px;font:11px/1.65 var(--sans);color:var(--muted);}
+#connect .form-status{width:100%;box-sizing:border-box;}
+#connect .contact-note{margin-top:20px;font-size:12px;line-height:1.7;}
+@media(max-width:800px){#connect .connect-form-wrap{margin-top:28px;padding:20px 16px;}#connect .form-heading{grid-template-columns:1fr;gap:5px;}#connect .form-heading span:last-child{justify-self:start;text-align:left;}#connect .connect-form .form-row{grid-template-columns:minmax(0,1fr);gap:16px;}#connect .form-actions{align-items:flex-start;flex-direction:column;}#connect .form-actions .contact-button{width:100%;justify-content:center;}#connect .form-note{max-width:none;}}
+@media(max-width:420px){#connect .connect-form-wrap{padding:18px 13px;}#connect .connect-form input,#connect .connect-form select,#connect .connect-form textarea{font-size:14px;} }
