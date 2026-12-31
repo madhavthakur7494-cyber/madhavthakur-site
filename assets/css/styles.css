@@ -474,3 +474,52 @@
 .systems-map .feature-grid{align-items:stretch;gap:16px}
 @media(max-width:760px){.world-tabs{gap:8px}.world-tab{min-height:48px;padding:11px 12px}.world-note{gap:18px}.systems-map .feature{padding:20px}.systems-map .feature-grid{gap:12px}}
 @media(max-width:520px){.world-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.world-tab{font-size:9px;gap:9px}.world-tab span{font-size:12px}.systems-map .feature-grid{grid-template-columns:1fr}.systems-map .feature{height:auto}.systems-map-head{align-items:flex-start;flex-direction:column;gap:8px}}
+
+
+/* HERO ORBIT — subtle particle motion */
+.orbit-scene {
+  isolation: isolate;
+}
+.orbit-scene .dot {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  offset-rotate: 0deg;
+  will-change: offset-distance;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.orbit-scene .d1 {
+  width: 8px; height: 8px;
+  offset-path: ellipse(190px 112px at 50% 50%);
+  animation-name: mt-particle-one;
+  animation-duration: 18s;
+}
+.orbit-scene .d2 {
+  width: 5px; height: 5px;
+  offset-path: ellipse(226px 145px at 50% 50%);
+  animation-name: mt-particle-two;
+  animation-duration: 25s;
+}
+.orbit-scene .d3 {
+  width: 5px; height: 5px;
+  offset-path: ellipse(155px 88px at 50% 50%);
+  animation-name: mt-particle-three;
+  animation-duration: 14s;
+}
+@keyframes mt-particle-one {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes mt-particle-two {
+  from { offset-distance: 100%; }
+  to { offset-distance: 0%; }
+}
+@keyframes mt-particle-three {
+  from { offset-distance: 25%; }
+  to { offset-distance: 125%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-scene .dot { animation: none; }
+}
