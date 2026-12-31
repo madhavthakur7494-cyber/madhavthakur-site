@@ -162,3 +162,204 @@
  .money-tech-section .form-node,.money-tech-section .bank-ledger>div,.money-tech-section .payment-step{animation:none!important}
  .money-tech-section .systems-map-grid>div,.money-tech-section .form-node{transition:none!important}
 }
+/* MONEY & TECHNOLOGY — diagram alignment and teaching motion polish */
+.money-tech-section .money-forms-visual,
+.money-tech-section .banking-visual,
+.money-tech-section .market-visual,
+.money-tech-section .payment-visual {
+  box-sizing: border-box;
+  width: 100%;
+  isolation: isolate;
+}
+
+/* Keep the three money forms visually distinct and evenly spaced. */
+.money-tech-section .money-forms-visual {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: 14px;
+  padding: 30px 34px 42px;
+}
+.money-tech-section .money-forms-visual .form-node {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.money-tech-section .money-forms-visual .form-node b { line-height: 1; }
+.money-tech-section .money-forms-visual .form-node span {
+  display: block;
+  line-height: 1.35;
+  white-space: normal;
+}
+.money-tech-section .money-forms-visual .form-node small {
+  display: block;
+  max-width: 100%;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.money-tech-section .money-forms-visual > i {
+  display: block;
+  text-align: center;
+  line-height: 1;
+}
+
+/* Banking: depositor and borrower flank a clearly legible ledger. */
+.money-tech-section .banking-visual {
+  display: grid;
+  grid-template-columns: minmax(100px,.8fr) minmax(260px,2fr) minmax(100px,.8fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(12px,2vw,30px);
+  padding: 30px 34px 42px;
+}
+.money-tech-section .banking-visual .bank-column {
+  width: 100%;
+  min-width: 0;
+  justify-items: center;
+}
+.money-tech-section .banking-visual .bank-column span,
+.money-tech-section .banking-visual .bank-column small {
+  display: block;
+  max-width: 100%;
+  line-height: 1.5;
+  white-space: normal;
+  text-align: center;
+}
+.money-tech-section .banking-visual .bank-ledger {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.money-tech-section .banking-visual .bank-ledger > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Payment journey: four equal steps, with arrows occupying their own columns. */
+.money-tech-section .payment-visual {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 30px 30px 42px;
+}
+.money-tech-section .payment-visual .payment-step {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 100px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.money-tech-section .payment-visual .payment-step strong,
+.money-tech-section .payment-visual .payment-step small {
+  display: block;
+  max-width: 100%;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.money-tech-section .payment-visual > i {
+  display: block;
+  text-align: center;
+  line-height: 1;
+}
+
+/* Prevent long labels and formula blocks from colliding at intermediate widths. */
+.money-tech-section .visual-caption {
+  max-width: calc(100% - 24px);
+  text-align: right;
+  line-height: 1.45;
+  white-space: normal;
+}
+.money-tech-section .money-balance > *,
+.money-tech-section .balance-sheet-flow > div,
+.money-tech-section .systems-map-grid > div { min-width: 0; }
+.money-tech-section .money-balance b,
+.money-tech-section .systems-map-grid small { overflow-wrap: anywhere; }
+
+/* A quiet sequential highlight makes the diagrams teach without distracting. */
+@keyframes moneyDiagramPulse {
+  0%, 100% { border-color: rgba(209,173,112,.22); box-shadow: 0 0 0 0 rgba(209,173,112,0); }
+  18%, 34% { border-color: rgba(233,201,135,.85); box-shadow: 0 0 0 4px rgba(209,173,112,.08); }
+}
+.money-tech-section .money-forms-visual .form-node,
+.money-tech-section .payment-visual .payment-step {
+  animation: moneyDiagramPulse 8s ease-in-out infinite;
+}
+.money-tech-section .money-forms-visual .form-node:nth-of-type(1),
+.money-tech-section .payment-visual .payment-step:nth-of-type(1) { animation-delay: 0s; }
+.money-tech-section .money-forms-visual .form-node:nth-of-type(2),
+.money-tech-section .payment-visual .payment-step:nth-of-type(2) { animation-delay: 2s; }
+.money-tech-section .money-forms-visual .form-node:nth-of-type(3),
+.money-tech-section .payment-visual .payment-step:nth-of-type(3) { animation-delay: 4s; }
+.money-tech-section .payment-visual .payment-step:nth-of-type(4) { animation-delay: 6s; }
+
+@media (max-width: 760px) {
+  .money-tech-section .money-forms-visual {
+    grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);
+    gap: 7px;
+    padding: 22px 14px 40px;
+  }
+  .money-tech-section .money-forms-visual .form-node { min-height: 98px; padding: 10px 6px; }
+  .money-tech-section .money-forms-visual .form-node span { font-size: 7px; }
+  .money-tech-section .money-forms-visual .form-node small { font-size: 6px; }
+  .money-tech-section .banking-visual {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    padding: 22px 14px 40px;
+  }
+  .money-tech-section .banking-visual .bank-column { display:flex; justify-content:center; align-items:center; gap:10px; }
+  .money-tech-section .banking-visual .bank-ledger { width: min(100%,480px); }
+  .money-tech-section .payment-visual {
+    grid-template-columns: minmax(0,1fr);
+    gap: 6px;
+    padding: 20px 14px 40px;
+  }
+  .money-tech-section .payment-visual .payment-step {
+    min-height: 62px;
+    grid-template-columns: 34px minmax(0,1fr);
+    justify-items: start;
+    text-align: left;
+    column-gap: 10px;
+    padding: 9px 12px;
+  }
+  .money-tech-section .payment-visual .payment-step b { grid-row: 1 / 3; }
+  .money-tech-section .payment-visual > i { transform: rotate(90deg); }
+}
+@media (max-width: 420px) {
+  .money-tech-section .money-forms-visual { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .money-tech-section .money-forms-visual .form-node {
+    min-height: 62px;
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr);
+    grid-template-rows: auto auto;
+    justify-items: start;
+    text-align: left;
+    column-gap: 10px;
+    padding: 8px 14px;
+  }
+  .money-tech-section .money-forms-visual .form-node b { grid-row: 1 / 3; align-self:center; }
+  .money-tech-section .money-forms-visual .form-node small { text-align:left; }
+  .money-tech-section .money-forms-visual > i { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .money-tech-section .money-forms-visual .form-node,
+  .money-tech-section .payment-visual .payment-step { animation: none !important; }
+}
