@@ -163,7 +163,7 @@
   }
 
 
-  // MT MONOGRAM — subtle same-palette ripples and 3-4 high-speed photons
+  // MT MONOGRAM — subtle same-palette ripples, MT zoom pulse, and 3-5 small random photons
   const mtCore = document.querySelector('.orbit-core');
   const orbitScene = mtCore?.closest('.orbit-scene');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -201,22 +201,24 @@
         mtTimers.push(window.setTimeout(() => wave.remove(), 1450 + delay));
       });
 
-      // Stage B — only 3 to 4 high-speed photon streaks with a tiny sparkle head
-      const count = 3 + Math.floor(Math.random() * 2); // 3 or 4 photons
-      const baseAngle = Math.random() * 360;
+      // Stage B — 3 to 5 very small, soft photons escaping in random directions each click
+      const count = 3 + Math.floor(Math.random() * 3); // 3, 4, or 5 photons
+      const baseAngle = Math.random() * Math.PI * 2;
       for (let i = 0; i < count; i++) {
-        const angle = baseAngle + (360 / count) * i + (Math.random() - 0.5) * 32;
-        const dist = 195 + Math.random() * 65;
-        const len = 28 + Math.random() * 22;
-        const dur = 380 + Math.random() * 140;
-        const delay = 40 + i * 35 + Math.random() * 30;
+        const angle = baseAngle + (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.9;
+        const dist = 165 + Math.random() * 85;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        const size = 3 + Math.random() * 2; // 3px–5px
+        const dur = 420 + Math.random() * 200;
+        const delay = 30 + i * 25 + Math.random() * 35;
 
         const photon = document.createElement('i');
         photon.className = 'mt-photon';
         photon.setAttribute('aria-hidden', 'true');
-        photon.style.setProperty('--angle', `${angle.toFixed(1)}deg`);
-        photon.style.setProperty('--dist', `${Math.round(dist)}px`);
-        photon.style.setProperty('--len', `${Math.round(len)}px`);
+        photon.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+        photon.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+        photon.style.setProperty('--size', `${size.toFixed(1)}px`);
         photon.style.setProperty('--dur', `${Math.round(dur)}ms`);
         photon.style.setProperty('--delay', `${Math.round(delay)}ms`);
         orbitScene.appendChild(photon);
@@ -224,7 +226,7 @@
       }
 
       // Stage C — clean return
-      mtTimers.push(window.setTimeout(() => mtCore.classList.remove('is-bursting'), 900));
+      mtTimers.push(window.setTimeout(() => mtCore.classList.remove('is-bursting'), 700));
     });
   }
 
