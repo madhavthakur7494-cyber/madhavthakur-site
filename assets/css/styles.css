@@ -1993,3 +1993,39 @@ img {
 .mind-resume a { color:var(--accent);text-decoration:none;font:11px "DM Mono",monospace;letter-spacing:.08em;white-space:nowrap; }
 @media(max-width:760px){.mind-heading,.mind-intro{grid-template-columns:1fr;gap:20px}.mind-work-grid{grid-template-columns:1fr}.mind-collabs{grid-template-columns:1fr}.mind-building{grid-template-columns:1fr}.mind-socials{grid-template-columns:1fr 1fr}.mind-orbit{min-height:145px}.mind-resume{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.mind-orbit i{animation:none}.mind-work,.mind-collab,.mind-social{transition:none}}
+
+
+/* THE MIND BEHIND — kinetic editorial layer */
+.mind-section{position:relative;isolation:isolate;overflow:hidden}
+.mind-section::before{content:"";position:absolute;z-index:-1;inset:7% -8% auto 42%;height:720px;pointer-events:none;opacity:.18;background:radial-gradient(ellipse at center,rgba(209,173,112,.16),transparent 62%);filter:blur(12px);animation:mindAtmosphere 13s ease-in-out infinite alternate}
+@keyframes mindAtmosphere{from{transform:translate3d(-2%,0,0) scale(.92);opacity:.12}to{transform:translate3d(3%,2%,0) scale(1.08);opacity:.24}}
+.mind-heading h2 em{background:linear-gradient(105deg,var(--accent,#d1ad70) 15%,#f4dfad 45%,var(--accent,#d1ad70) 75%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mindGoldSweep 8s linear infinite}
+@keyframes mindGoldSweep{to{background-position:220% center}}
+.mind-orbit{position:relative;transform-style:preserve-3d;animation:mindFloat 7s ease-in-out infinite}
+.mind-orbit::before,.mind-orbit::after{content:"";position:absolute;inset:8%;border:1px solid rgba(209,173,112,.42);border-radius:50%;transform:rotate(-28deg) scaleY(.43);box-shadow:0 0 24px rgba(209,173,112,.08);animation:mindOrbitA 12s linear infinite}
+.mind-orbit::after{inset:0 12%;transform:rotate(58deg) scaleY(.42);border-color:rgba(209,173,112,.25);animation:mindOrbitB 17s linear infinite}
+.mind-orbit i{position:absolute;width:7px;height:7px;border-radius:50%;background:#d1ad70;box-shadow:0 0 14px 4px rgba(209,173,112,.48);animation:mindParticle 6s ease-in-out infinite}
+.mind-orbit i:nth-of-type(1){top:15%;left:22%;animation-delay:-1s}.mind-orbit i:nth-of-type(2){right:13%;top:48%;animation-delay:-3s}.mind-orbit i:nth-of-type(3){bottom:16%;left:42%;animation-delay:-4.5s}
+@keyframes mindFloat{50%{transform:translateY(-9px) rotate(1deg)}}@keyframes mindOrbitA{to{transform:rotate(332deg) scaleY(.43)}}@keyframes mindOrbitB{to{transform:rotate(-302deg) scaleY(.42)}}@keyframes mindParticle{0%,100%{transform:translate(0,0);opacity:.55}50%{transform:translate(12px,-17px);opacity:1}}
+.mind-work{position:relative;overflow:hidden;transition:transform .55s cubic-bezier(.2,.75,.2,1),border-color .4s,box-shadow .4s}
+.mind-work::after{content:"";position:absolute;left:-40%;top:0;width:35%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(209,173,112,.075),transparent);transform:skewX(-18deg);transition:left .8s ease}
+.mind-work:hover{transform:translateY(-7px);border-color:rgba(209,173,112,.58);box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.mind-work:hover::after{left:120%}
+.mind-flow{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.mind-flow span{position:relative;opacity:.55;transform:translateY(5px);animation:flowNodeIn .55s ease forwards;transition:background .25s,border-color .25s,transform .25s}
+.mind-flow span:nth-of-type(1){animation-delay:.08s}.mind-flow span:nth-of-type(2){animation-delay:.2s}.mind-flow span:nth-of-type(3){animation-delay:.32s}.mind-flow span:nth-of-type(4){animation-delay:.44s}.mind-flow span:nth-of-type(5){animation-delay:.56s}.mind-flow span:nth-of-type(6){animation-delay:.68s}
+.mind-flow b{color:var(--accent,#d1ad70);opacity:.5;animation:flowArrow 1.8s ease-in-out infinite}
+.mind-flow b:nth-of-type(2){animation-delay:.2s}.mind-flow b:nth-of-type(3){animation-delay:.4s}.mind-flow b:nth-of-type(4){animation-delay:.6s}.mind-flow b:nth-of-type(5){animation-delay:.8s}
+@keyframes flowNodeIn{to{opacity:1;transform:translateY(0)}}@keyframes flowArrow{50%{opacity:1;transform:translateX(3px)}}
+.mind-work:hover .mind-flow span{border-color:rgba(209,173,112,.55);background:rgba(209,173,112,.07)}
+.mind-collab,.mind-social{position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s,background .35s}
+.mind-collab::before,.mind-social::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(209,173,112,.08),transparent 75%);transform:translateX(-110%);transition:transform .65s ease}
+.mind-collab:hover,.mind-social:hover{transform:translateY(-5px);border-color:rgba(209,173,112,.62);background:rgba(209,173,112,.045)}
+.mind-collab:hover::before,.mind-social:hover::before{transform:translateX(110%)}
+.mind-collab>b{display:inline-block;transition:transform .3s}.mind-collab:hover>b{transform:translate(4px,-4px)}
+.social-mark{display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.mind-social:hover .social-mark{transform:rotate(-10deg) scale(1.12);box-shadow:0 0 22px rgba(209,173,112,.16)}
+.mind-build-item{position:relative;overflow:hidden;transition:transform .35s ease}
+.mind-build-item:hover{transform:translateY(-5px)}
+.mind-build-item::after{content:"";display:block;width:0;height:1px;margin-top:18px;background:var(--accent,#d1ad70);transition:width .45s}.mind-build-item:hover::after{width:100%}
+@media(prefers-reduced-motion:reduce){.mind-section::before,.mind-heading h2 em,.mind-orbit,.mind-orbit::before,.mind-orbit::after,.mind-orbit i,.mind-flow span,.mind-flow b{animation:none!important}.mind-work,.mind-collab,.mind-social,.mind-build-item{transition:none!important}}
