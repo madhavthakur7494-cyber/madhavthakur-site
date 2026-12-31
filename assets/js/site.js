@@ -182,23 +182,23 @@
     const cy = coreRect.top + coreRect.height / 2 - sceneRect.top;
 
     // Soft, broad water-surface waves expand from the exact MT centre.
-    [0, 115, 230].forEach((delay, index) => {
+    [0, 95, 190].forEach((delay, index) => {
       const wave = document.createElement('i');
       wave.className = 'mt-wave';
       wave.setAttribute('aria-hidden', 'true');
       wave.style.left = `${cx}px`;
       wave.style.top = `${cy}px`;
-      wave.style.setProperty('--wave-size', `${190 + index * 30}px`);
+      wave.style.setProperty('--wave-size', `${220 + index * 38}px`);
       wave.style.setProperty('--wave-delay', `${delay}ms`);
       orbitScene.appendChild(wave);
-      window.setTimeout(() => wave.remove(), 1450 + delay);
+      window.setTimeout(() => wave.remove(), 1250 + delay);
     });
 
     // Fast photons burst outward from the centre, then curve gently.
-    const count = 42;
+    const count = 48;
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .16;
-      const distance = 145 + Math.random() * 115;
+      const distance = 175 + Math.random() * 135;
       const direction = i % 2 ? 1 : -1;
       const tangent = 28 + Math.random() * 48;
       const px = Math.cos(angle) * distance;
@@ -216,7 +216,7 @@
       photon.style.setProperty('--ty', `${ty}px`);
       photon.style.setProperty('--delay', `${Math.random() * 45}ms`);
       orbitScene.appendChild(photon);
-      window.setTimeout(() => photon.remove(), 950);
+      window.setTimeout(() => photon.remove(), 700);
     }
 
     window.clearTimeout(mtBurstTimer);
