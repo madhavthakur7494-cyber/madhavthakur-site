@@ -1726,3 +1726,221 @@ h2 {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* =========================================================
+   FINAL VISUAL CONSISTENCY PASS — 31 DEC 2026
+   Shared rhythm, component alignment, focus states and orbit motion.
+   ========================================================= */
+
+:root {
+  --section-space: clamp(76px, 8vw, 116px);
+  --card-gap: clamp(14px, 1.6vw, 20px);
+}
+
+html { scroll-padding-top: 92px; }
+
+.section {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.section-top {
+  align-items: baseline;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.section-top > span:last-child {
+  text-align: right;
+}
+
+.feature-grid {
+  gap: var(--card-gap);
+}
+
+.feature {
+  min-width: 0;
+  min-height: 0;
+}
+
+.feature h3,
+.feature > p,
+.topic h3,
+.topic p,
+.world-card h3,
+.world-card p {
+  overflow-wrap: break-word;
+}
+
+.business-grid {
+  gap: clamp(28px, 5vw, 60px);
+  align-items: stretch;
+}
+
+.business-statement {
+  min-height: 0;
+}
+
+.philosophy-grid {
+  gap: clamp(30px, 6vw, 80px);
+}
+
+.world-grid {
+  gap: var(--card-gap);
+}
+
+.world-card {
+  min-width: 0;
+  min-height: 0;
+}
+
+.world-explorer {
+  margin-top: clamp(26px, 3vw, 36px);
+}
+
+.world-tabs {
+  gap: 10px;
+}
+
+.world-tab {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.world-note {
+  min-width: 0;
+}
+
+.connect {
+  gap: clamp(30px, 5vw, 60px);
+}
+
+.connect-copy {
+  min-width: 0;
+}
+
+.tags {
+  row-gap: 9px;
+}
+
+.tags span {
+  line-height: 1.45;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .feature,
+  .world-card {
+    transition: border-color .22s ease, transform .22s ease;
+  }
+  .feature:hover,
+  .world-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 800px) {
+  .section-top > span:last-child {
+    text-align: left;
+  }
+  .business-statement {
+    min-height: 250px;
+  }
+  .connect {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+}
+
+@media (max-width: 520px) {
+  .section {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .section-top {
+    margin-bottom: 34px;
+  }
+  .feature {
+    padding: 22px;
+  }
+  .world-tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .world-tab {
+    padding: 12px 10px;
+    gap: 8px;
+    font-size: 9px;
+  }
+  .connect-copy h2 {
+    font-size: clamp(43px, 12vw, 58px);
+  }
+}
+
+/* The three hero particles now travel gently around the MT mark. */
+.dot {
+  will-change: transform, opacity;
+}
+
+.d1 {
+  animation: particleDriftOne 13s ease-in-out infinite;
+}
+
+.d2 {
+  animation: particleDriftTwo 17s ease-in-out infinite;
+}
+
+.d3 {
+  animation: particleDriftThree 15s ease-in-out infinite;
+}
+
+@keyframes particleDriftOne {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .78; }
+  25% { transform: translate3d(-34px, 22px, 0) scale(1.12); opacity: 1; }
+  50% { transform: translate3d(-58px, 68px, 0) scale(.9); opacity: .72; }
+  75% { transform: translate3d(-18px, 92px, 0) scale(1.08); opacity: .95; }
+}
+
+@keyframes particleDriftTwo {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .7; }
+  25% { transform: translate3d(38px, -28px, 0) scale(1.2); opacity: 1; }
+  50% { transform: translate3d(72px, -6px, 0) scale(.88); opacity: .75; }
+  75% { transform: translate3d(35px, 34px, 0) scale(1.1); opacity: .95; }
+}
+
+@keyframes particleDriftThree {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .7; }
+  25% { transform: translate3d(22px, -42px, 0) scale(1.15); opacity: 1; }
+  50% { transform: translate3d(54px, 4px, 0) scale(.9); opacity: .72; }
+  75% { transform: translate3d(16px, 48px, 0) scale(1.12); opacity: .95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .orbit,
+  .orbit-scene::before,
+  .connect-orbit::before,
+  .connect-orbit::after {
+    animation: none !important;
+  }
+}
