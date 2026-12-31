@@ -2181,3 +2181,9 @@ img {
     opacity: 0;
   }
 }
+.name-highlight {
+  font-family: "Playfair Display", serif;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
