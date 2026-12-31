@@ -114,7 +114,7 @@
   // WELCOME PANEL
   const welcome = document.querySelector('[data-welcome]');
 
-  if (welcome && !localStorage.getItem('mt-welcome-seen')) {
+ if (false && welcome && !localStorage.getItem('mt-welcome-seen')) {
     const nameInput = welcome.querySelector('[name="name"]');
     const welcomeForm = welcome.querySelector('form');
     const closeButtons = welcome.querySelectorAll('[data-welcome-close]');
