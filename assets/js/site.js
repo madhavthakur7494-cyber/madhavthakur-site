@@ -162,6 +162,38 @@
     });
   }
 
+
+  // MT MONOGRAM — a small, contained photon burst on deliberate click
+  const mtCore = document.querySelector('.orbit-core');
+  mtCore?.addEventListener('click', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    mtCore.classList.remove('is-bursting');
+    mtCore.querySelectorAll('.mt-photon').forEach(node => node.remove());
+    void mtCore.offsetWidth;
+    mtCore.classList.add('is-bursting');
+    const scene = mtCore.closest('.orbit-scene');
+    if (scene) {
+      const rect = mtCore.getBoundingClientRect();
+      const host = scene.getBoundingClientRect();
+      const cx = rect.left - host.left + rect.width / 2;
+      const cy = rect.top - host.top + rect.height / 2;
+      for (let i = 0; i < 22; i++) {
+        const angle = (Math.PI * 2 * i / 22) + (Math.random() * .18);
+        const distance = 24 + Math.random() * 54;
+        const photon = document.createElement('i');
+        photon.className = 'mt-photon';
+        photon.setAttribute('aria-hidden', 'true');
+        photon.style.left = `${cx}px`;
+        photon.style.top = `${cy}px`;
+        photon.style.setProperty('--px', `${Math.cos(angle) * distance}px`);
+        photon.style.setProperty('--py', `${Math.sin(angle) * distance}px`);
+        scene.appendChild(photon);
+        window.setTimeout(() => photon.remove(), 1000);
+      }
+    }
+    window.setTimeout(() => mtCore.classList.remove('is-bursting'), 1200);
+  });
+
 })();// EXPANDABLE EXPLANATIONS
 document.querySelectorAll('.expand').forEach(button => {
     button.addEventListener('click', () => {
