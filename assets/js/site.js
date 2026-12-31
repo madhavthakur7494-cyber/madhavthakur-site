@@ -163,14 +163,14 @@
   }
 
 
-  // MT MONOGRAM — a contained ripple followed by orbiting photon particles
+  // MT MONOGRAM — water ripples followed by escaping, curving photons
   const mtCore = document.querySelector('.orbit-core');
   const orbitScene = mtCore?.closest('.orbit-scene');
   let mtBurstTimer;
   mtCore?.addEventListener('click', () => {
     if (!orbitScene) return;
-    mtCore.classList.remove('is-bursting');
     orbitScene.querySelectorAll('.mt-wave, .mt-photon').forEach(node => node.remove());
+    mtCore.classList.remove('is-bursting');
     void mtCore.offsetWidth;
     mtCore.classList.add('is-bursting');
 
@@ -179,37 +179,46 @@
     const cx = coreRect.left - sceneRect.left + coreRect.width / 2;
     const cy = coreRect.top - sceneRect.top + coreRect.height / 2;
 
-    // Water-like concentric ripples radiate from the monogram.
-    for (let i = 0; i < 3; i++) {
+    // Three soft circular water ripples expand from the exact centre of MT.
+    [0, 190, 380].forEach((delay, index) => {
       const wave = document.createElement('i');
       wave.className = 'mt-wave';
       wave.setAttribute('aria-hidden', 'true');
       wave.style.left = `${cx}px`;
       wave.style.top = `${cy}px`;
-      wave.style.setProperty('--wave-delay', `${i * 180}ms`);
+      wave.style.setProperty('--wave-size', `${142 + index * 22}px`);
+      wave.style.setProperty('--wave-delay', `${delay}ms`);
       orbitScene.appendChild(wave);
-      window.setTimeout(() => wave.remove(), 1700);
-    }
+      window.setTimeout(() => wave.remove(), 2100 + delay);
+    });
 
-    // Photons escape, then curve around the centre before fading.
-    const count = 28;
+    // Small photons escape radially, then curve slightly around the centre.
+    const count = 34;
     for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .16;
-      const distance = 74 + Math.random() * 78;
+      const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .12;
+      const distance = 92 + Math.random() * 95;
+      const direction = i % 2 ? 1 : -1;
+      const tangent = 22 + Math.random() * 42;
+      const px = Math.cos(angle) * distance;
+      const py = Math.sin(angle) * distance;
+      const tx = -Math.sin(angle) * tangent * direction;
+      const ty = Math.cos(angle) * tangent * direction;
       const photon = document.createElement('i');
       photon.className = 'mt-photon';
       photon.setAttribute('aria-hidden', 'true');
       photon.style.left = `${cx}px`;
       photon.style.top = `${cy}px`;
-      photon.style.setProperty('--px', `${Math.cos(angle) * distance}px`);
-      photon.style.setProperty('--py', `${Math.sin(angle) * distance}px`);
-      photon.style.setProperty('--spin', `${(i % 2 ? 1 : -1) * (100 + Math.random() * 150)}deg`);
-      photon.style.setProperty('--delay', `${Math.random() * 180}ms`);
+      photon.style.setProperty('--px', `${px}px`);
+      photon.style.setProperty('--py', `${py}px`);
+      photon.style.setProperty('--tx', `${tx}px`);
+      photon.style.setProperty('--ty', `${ty}px`);
+      photon.style.setProperty('--delay', `${Math.random() * 220}ms`);
       orbitScene.appendChild(photon);
-      window.setTimeout(() => photon.remove(), 1900);
+      window.setTimeout(() => photon.remove(), 2200);
     }
+
     window.clearTimeout(mtBurstTimer);
-    mtBurstTimer = window.setTimeout(() => mtCore.classList.remove('is-bursting'), 1500);
+    mtBurstTimer = window.setTimeout(() => mtCore.classList.remove('is-bursting'), 700);
   });
 
 })();// EXPANDABLE EXPLANATIONS
