@@ -363,3 +363,28 @@
   .money-tech-section .money-forms-visual .form-node,
   .money-tech-section .payment-visual .payment-step { animation: none !important; }
 }
+
+/* Business & Ideas — interactive model explorer */
+.business-stage-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:24px 0 0}
+.business-stage{appearance:none;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:112px;padding:16px 14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.business-stage:hover{transform:translateY(-2px);border-color:var(--accent)}
+.business-stage.is-active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));box-shadow:inset 0 2px 0 var(--accent)}
+.business-stage b,.business-stage-detail .micro-label{font:500 10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--accent)}
+.business-stage strong{font:600 15px 'DM Sans',sans-serif}
+.business-stage small{font-size:11px;line-height:1.45;color:var(--muted)}
+.business-stage-detail{margin-top:12px;padding:26px 28px;border:1px solid var(--line);background:var(--surface);min-height:190px}
+.business-stage-detail h3{margin:12px 0 8px;font:500 clamp(22px,3vw,30px) 'Playfair Display',serif}
+.business-stage-detail p{max-width:760px;color:var(--muted);line-height:1.75}
+.business-stage-example{margin-top:12px!important;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.business-stage-example strong{color:var(--text)}
+.business-metrics{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;margin:42px 0;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.business-metrics h3{max-width:390px;margin:14px 0;font:500 clamp(23px,3vw,32px)/1.2 'Playfair Display',serif}
+.business-metrics>div:first-child>p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.7}
+.metric-definitions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric-definitions article{padding:16px;border:1px solid var(--line);background:var(--surface)}
+.metric-definitions b{display:block;margin-bottom:10px;font:500 10px 'DM Mono',monospace;letter-spacing:.06em;color:var(--accent)}
+.metric-definitions strong{font-size:14px}
+.metric-definitions p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:760px){.business-stage-list{grid-template-columns:repeat(3,minmax(0,1fr))}.business-metrics{grid-template-columns:1fr;gap:22px}}
+@media(max-width:460px){.business-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.business-stage{min-height:100px}.business-stage-detail{padding:20px 18px}.metric-definitions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.business-stage{transition:none}.business-stage:hover{transform:none}}
