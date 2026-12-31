@@ -166,62 +166,73 @@
   // MT MONOGRAM — water-surface pulse and fast escaping photons
   const mtCore = document.querySelector('.orbit-core');
   const orbitScene = mtCore?.closest('.orbit-scene');
-  let mtBurstTimer;
-  mtCore?.addEventListener('click', () => {
-    if (!orbitScene) return;
-    orbitScene.querySelectorAll('.mt-wave, .mt-photon').forEach(node => node.remove());
-    mtCore.classList.remove('is-bursting');
-    void mtCore.offsetWidth;
-    mtCore.classList.add('is-bursting');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let mtTimers = [];
 
-    // Measure the actual button centre so every effect stays locked to MT
-    // even if the hero grid, browser zoom, or responsive layout changes.
-    const sceneRect = orbitScene.getBoundingClientRect();
-    const coreRect = mtCore.getBoundingClientRect();
-    const cx = coreRect.left + coreRect.width / 2 - sceneRect.left;
-    const cy = coreRect.top + coreRect.height / 2 - sceneRect.top;
+  const clearMtEffects = () => {
+    mtTimers.forEach(id => window.clearTimeout(id));
+    mtTimers = [];
+    orbitScene?.querySelectorAll('.mt-wave, .mt-photon').forEach(node => node.remove());
+  };
 
-    // Soft, broad water-surface waves expand from the exact MT centre.
-    [0, 95, 190].forEach((delay, index) => {
-      const wave = document.createElement('i');
-      wave.className = 'mt-wave';
-      wave.setAttribute('aria-hidden', 'true');
-      wave.style.left = `${cx}px`;
-      wave.style.top = `${cy}px`;
-      wave.style.setProperty('--wave-size', `${220 + index * 38}px`);
-      wave.style.setProperty('--wave-delay', `${delay}ms`);
-      orbitScene.appendChild(wave);
-      window.setTimeout(() => wave.remove(), 1250 + delay);
+  if (mtCore && orbitScene && !mtCore.dataset.mtBound) {
+    mtCore.dataset.mtBound = 'true';
+
+    mtCore.addEventListener('click', () => {
+      clearMtEffects();
+      mtCore.classList.remove('is-bursting');
+      void mtCore.offsetWidth;
+      mtCore.classList.add('is-bursting');
+
+      if (reducedMotion.matches) {
+        mtTimers.push(window.setTimeout(() => mtCore.classList.remove('is-bursting'), 200));
+        return;
+      }
+
+      // Stage A — soft layered water-surface ripples from the shared (50%, 50%) centre
+      [0, 110, 220].forEach((delay, index) => {
+        const wave = document.createElement('i');
+        wave.className = 'mt-wave';
+        wave.setAttribute('aria-hidden', 'true');
+        wave.style.setProperty('--wave-size', `${220 + index * 40}px`);
+        wave.style.setProperty('--wave-delay', `${delay}ms`);
+        orbitScene.appendChild(wave);
+        mtTimers.push(window.setTimeout(() => wave.remove(), 1250 + delay));
+      });
+
+      // Stage B — 46 golden photons released just after the ripple begins
+      const count = 46;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.2;
+        const distance = 155 + Math.random() * 130;
+        const direction = i % 2 ? 1 : -1;
+        const tangent = 24 + Math.random() * 48;
+        const px = Math.cos(angle) * distance;
+        const py = Math.sin(angle) * distance;
+        const tx = -Math.sin(angle) * tangent * direction;
+        const ty = Math.cos(angle) * tangent * direction;
+        const size = 2.5 + Math.random() * 3;
+        const duration = 500 + Math.random() * 300;
+        const delay = 55 + Math.random() * 90;
+
+        const photon = document.createElement('i');
+        photon.className = 'mt-photon';
+        photon.setAttribute('aria-hidden', 'true');
+        photon.style.setProperty('--px', `${px}px`);
+        photon.style.setProperty('--py', `${py}px`);
+        photon.style.setProperty('--tx', `${tx}px`);
+        photon.style.setProperty('--ty', `${ty}px`);
+        photon.style.setProperty('--size', `${size.toFixed(1)}px`);
+        photon.style.setProperty('--dur', `${Math.round(duration)}ms`);
+        photon.style.setProperty('--delay', `${Math.round(delay)}ms`);
+        orbitScene.appendChild(photon);
+        mtTimers.push(window.setTimeout(() => photon.remove(), duration + delay + 80));
+      }
+
+      // Stage C — clean return
+      mtTimers.push(window.setTimeout(() => mtCore.classList.remove('is-bursting'), 950));
     });
-
-    // Fast photons burst outward from the centre, then curve gently.
-    const count = 48;
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .16;
-      const distance = 175 + Math.random() * 135;
-      const direction = i % 2 ? 1 : -1;
-      const tangent = 28 + Math.random() * 48;
-      const px = Math.cos(angle) * distance;
-      const py = Math.sin(angle) * distance;
-      const tx = -Math.sin(angle) * tangent * direction;
-      const ty = Math.cos(angle) * tangent * direction;
-      const photon = document.createElement('i');
-      photon.className = 'mt-photon';
-      photon.setAttribute('aria-hidden', 'true');
-      photon.style.left = `${cx}px`;
-      photon.style.top = `${cy}px`;
-      photon.style.setProperty('--px', `${px}px`);
-      photon.style.setProperty('--py', `${py}px`);
-      photon.style.setProperty('--tx', `${tx}px`);
-      photon.style.setProperty('--ty', `${ty}px`);
-      photon.style.setProperty('--delay', `${Math.random() * 45}ms`);
-      orbitScene.appendChild(photon);
-      window.setTimeout(() => photon.remove(), 700);
-    }
-
-    window.clearTimeout(mtBurstTimer);
-    mtBurstTimer = window.setTimeout(() => mtCore.classList.remove('is-bursting'), 650);
-  });
+  }
 
 })();
 
