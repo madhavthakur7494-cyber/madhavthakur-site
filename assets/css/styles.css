@@ -388,3 +388,18 @@
 @media(max-width:760px){.business-stage-list{grid-template-columns:repeat(3,minmax(0,1fr))}.business-metrics{grid-template-columns:1fr;gap:22px}}
 @media(max-width:460px){.business-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.business-stage{min-height:100px}.business-stage-detail{padding:20px 18px}.metric-definitions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.business-stage{transition:none}.business-stage:hover{transform:none}}
+
+
+/* Philosophy & Perspective — interactive reasoning lab */
+.perspective-lab{margin:clamp(3rem,7vw,6rem) 0 1rem;padding:clamp(1.25rem,3.5vw,2.6rem);border:1px solid var(--border);background:var(--card);border-radius:4px;}
+.lab-heading{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:end;margin-bottom:2rem;}
+.lab-index,.lab-footnote,.reason-label{font:500 .65rem/1.5 'DM Mono',monospace;letter-spacing:.12em;color:var(--accent);}
+.lab-heading h3{font:500 clamp(1.45rem,3vw,2.2rem)/1.18 'Playfair Display',serif;margin:.65rem 0 0;max-width:22ch;color:var(--text);}
+.lab-heading>p{max-width:42ch;color:var(--muted);font-size:.92rem;line-height:1.75;margin:0 0 .2rem;}
+.reasoning-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.reason-step{appearance:none;text-align:left;padding:1.1rem .9rem 1.2rem;border:0;border-right:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:background .2s ease;}
+.reason-step:last-child{border-right:0}.reason-step>span{display:block;font:500 .65rem 'DM Mono',monospace;color:var(--accent);margin-bottom:.65rem}.reason-step b{display:block;font-size:.9rem;font-weight:600}.reason-step small{display:block;color:var(--muted);font-size:.76rem;margin-top:.3rem}.reason-step:hover,.reason-step.is-active{background:color-mix(in srgb,var(--accent) 9%,transparent)}.reason-step.is-active b{color:var(--accent)}
+.reason-panel{padding:1.5rem 0 .4rem;max-width:760px}.reason-panel h4{font:500 clamp(1.25rem,2.4vw,1.75rem)/1.25 'Playfair Display',serif;margin:.55rem 0}.reason-panel>p{color:var(--muted);line-height:1.8;max-width:68ch;margin:.5rem 0 1rem}.reason-prompt{border-left:2px solid var(--accent);padding:.7rem 1rem;background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:.85rem;line-height:1.6;color:var(--text)}
+.lab-footnote{display:flex;justify-content:space-between;gap:1rem;margin-top:1.6rem;color:var(--muted);font-size:.58rem}.lab-footnote span:last-child{color:var(--accent)}
+@media(max-width:650px){.lab-heading{grid-template-columns:1fr;gap:.8rem}.reasoning-track{grid-template-columns:repeat(2,minmax(0,1fr))}.reason-step:nth-child(2){border-right:0}.reason-step:nth-child(-n+2){border-bottom:1px solid var(--border)}.lab-footnote{flex-direction:column;gap:.35rem}}
+@media(prefers-reduced-motion:reduce){.reason-step{transition:none}}
